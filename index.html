@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download CU Studio</title>
+<meta name="description" content="CU Studio: story, script or speaking clips in; Instagram reels and carousels out, edited on a timeline. For Mac and Windows.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url(assets/BricolageGrotesque.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(assets/DMSans.woff2) format('woff2'); font-weight: 100 1000; font-display: swap; }
+:root { --purple: #5822d8; --deep: #4a1bc0; --midnight: #12124a; --lilac: #c380e9; --lav: #e8daff; --marigold: #ffc53d;
+  --paper: #fafcfe; --ink: #212125; --slate: #626269; --line: #d6d8da; --soft: #c4c2e8; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.55 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--purple); }
+.hero { background: var(--midnight); color: #fff; padding: 56px 24px 64px; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -180px; top: -160px; width: 520px; height: 520px; border: 70px solid #24246e; border-radius: 50%; border-left-color: transparent; transform: rotate(-30deg); }
+.wrap { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; }
+h1 { font: 800 clamp(40px, 6vw, 60px)/1.02 'Bricolage Grotesque', 'DM Sans', sans-serif; margin: 0; letter-spacing: -0.02em; }
+.tag { color: var(--soft); font-size: 20px; max-width: 640px; margin: 18px 0 8px; }
+.tag b { color: #fff; background: linear-gradient(transparent 58%, rgba(255, 197, 61, .45) 58%); font-weight: 600; }
+.ver { font: 500 13px 'DM Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--lilac); margin-top: 14px; min-height: 20px; }
+.dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.btn { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 16px; text-decoration: none; background: #1e1e62; color: #fff; border: 1.5px solid #2e2e74; transition: transform .12s, border-color .12s; }
+.btn:hover { transform: translateY(-2px); border-color: var(--lilac); }
+.btn b { font: 700 19px 'Bricolage Grotesque', 'DM Sans', sans-serif; }
+.btn span { color: var(--soft); font-size: 14px; }
+.btn.yours { background: var(--marigold); border-color: var(--marigold); color: var(--midnight); }
+.btn.yours span { color: #4a3a12; }
+.btn .pill { display: none; align-self: flex-start; font: 600 11px 'DM Sans'; letter-spacing: .06em; text-transform: uppercase; background: var(--midnight); color: var(--marigold); border-radius: 99px; padding: 2px 8px; margin-bottom: 6px; }
+.btn.yours .pill { display: inline-block; }
+.which { color: var(--soft); font-size: 14px; margin-top: 12px; }
+main { padding: 44px 24px 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.card h2 { font: 700 22px 'Bricolage Grotesque', 'DM Sans', sans-serif; margin: 0 0 10px; }
+.card h2 small { font: 500 12px 'DM Sans'; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); display: block; margin-bottom: 4px; }
+.card ol, .card ul { margin: 0; padding-left: 20px; } .card li { margin: 5px 0; }
+.card p { margin: 6px 0; color: var(--slate); }
+kbd, code { font: 13px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; background: var(--lav); color: var(--midnight); padding: 1px 6px; border-radius: 6px; }
+.wide { grid-column: 1 / -1; }
+#notes ul { padding-left: 20px; } #notes p { color: var(--ink); }
+footer { padding: 28px 24px 44px; color: var(--slate); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 760px) { .dl, .grid { grid-template-columns: 1fr; } .hero::after { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="assets/icon.png" alt=""><h1>CU Studio</h1></div>
+    <p class="tag">Story, script or speaking clips in; <b>Instagram reels and carousels out</b>, edited on a timeline.</p>
+    <div class="ver" id="ver"></div>
+    <div class="dl">
+      <a class="btn" id="mac-arm" href="https://github.com/creativeupaay/cu-studio-download/releases/latest/download/CU-Studio-mac-arm64.dmg">
+        <i class="pill">For your computer</i><b>Mac · Apple chip</b><span>M1, M2, M3, M4 and later</span></a>
+      <a class="btn" id="mac-x64" href="https://github.com/creativeupaay/cu-studio-download/releases/latest/download/CU-Studio-mac-x64.dmg">
+        <i class="pill">For your computer</i><b>Mac · Intel</b><span>Older Macs with an Intel processor</span></a>
+      <a class="btn" id="win" href="https://github.com/creativeupaay/cu-studio-download/releases/latest/download/CU-Studio-Setup-win-x64.exe">
+        <i class="pill">For your computer</i><b>Windows</b><span>Windows 10 and 11 (64-bit)</span></a>
+    </div>
+    <p class="which">Which Mac do I have? Apple menu → <b>About This Mac</b>: “Chip: Apple M…” = Apple chip, “Processor: Intel” = Intel. About 650 MB.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap grid">
+    <section class="card">
+      <h2><small>Mac</small>Install</h2>
+      <ol>
+        <li>Open the downloaded <code>.dmg</code> and drag <b>CU Studio</b> to <b>Applications</b>.</li>
+        <li>Open it. The first time, macOS says it “can’t be opened”: click <b>Done</b>.</li>
+        <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. This is needed once.</li>
+      </ol>
+      <p>macOS 13 or newer. The app isn’t signed by Apple yet, which is why step 3 is needed.</p>
+    </section>
+    <section class="card">
+      <h2><small>Windows</small>Install</h2>
+      <ol>
+        <li>Run <code>CU-Studio-Setup-win-x64.exe</code>.</li>
+        <li>If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b>. This is needed once.</li>
+        <li>Follow the installer; CU Studio opens from the Start menu or the desktop shortcut.</li>
+      </ol>
+      <p>Windows 10 or 11, 64-bit.</p>
+    </section>
+    <section class="card">
+      <h2><small>First start</small>Get going</h2>
+      <ul>
+        <li>CU Studio sets up its work folder (<code>Documents/CU Studio</code>) in a minute or two. Nothing else to install.</li>
+        <li>Connect Claude: paste an <b>Anthropic API key</b> (console.anthropic.com → API keys), or use your own <b>Claude Code</b> sign-in.</li>
+        <li>Fill in your brand kit: name, handle, colours, fonts and logo.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2><small>Updates</small>Stay current</h2>
+      <ul>
+        <li><b>Windows</b> updates itself: the new version downloads in the background and installs when you close CU Studio.</li>
+        <li><b>Mac</b> tells you when a new version is ready, with a Download button. Install it the same way; it replaces the old one.</li>
+        <li>Your stories, clips, Claude connection and brand kit stay as they are. <b>Help → Check for updates…</b> checks now.</li>
+      </ul>
+    </section>
+    <section class="card wide" id="whatsnew" hidden>
+      <h2><small id="nver">Latest version</small>What’s new</h2>
+      <div id="notes"></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>CU Studio by <a href="https://creativeupaay.com">Creative Upaay</a></span><a href="https://github.com/creativeupaay/cu-studio-download/releases">All versions</a></div></footer>
+
+<script>
+// the newest release (version, date, notes) from GitHub; the buttons work without it (they always point at the latest files)
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const md = (t) => { const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  let h = '', list = false;
+  for (const l of t.split(/\r?\n/)) { const m = /^\s*[-*]\s+(.*)/.exec(l);
+    if (m) { if (!list) { h += '<ul>'; list = true; } h += `<li>${inl(m[1])}</li>`; continue; }
+    if (list) { h += '</ul>'; list = false; } if (l.trim()) h += `<p>${inl(l)}</p>`; }
+  return h + (list ? '</ul>' : ''); };
+fetch('https://api.github.com/repos/creativeupaay/cu-studio-download/releases/latest', { headers: { accept: 'application/vnd.github+json' } })
+  .then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j?.tag_name) return;
+    const v = j.tag_name.replace(/^v/, ''); const d = new Date(j.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('ver').textContent = `Version ${v} · ${d}`;
+    if (j.body) { document.getElementById('nver').textContent = `Version ${v}`; document.getElementById('notes').innerHTML = md(j.body); document.getElementById('whatsnew').hidden = false; }
+  }).catch(() => {});
+// highlight the button for this computer (an Apple-chip Mac is told apart by its graphics chip; if unsure, no Mac button is marked)
+(() => { const ua = navigator.userAgent; let id = null;
+  if (/Windows/.test(ua)) id = 'win';
+  else if (/Macintosh|Mac OS X/.test(ua)) { try { const gl = document.createElement('canvas').getContext('webgl'); const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ''; id = /Apple M\d/.test(r) ? 'mac-arm' : /Intel|AMD|Radeon/.test(r) ? 'mac-x64' : null; } catch {} }
+  if (id) document.getElementById(id).classList.add('yours'); })();
+</script>
+</body>
+</html>
